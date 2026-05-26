@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>创建、查找、修改和删除DOM元素</title>
+</head>
+
+<body>
+    <div id="container">
+        <span id="t1">故乡，生我养我的地方。</span>
+        <p id="p1">故乡的天空，白云悠悠，总是那么晴朗，仿佛能洗涤心灵的尘埃。</p>
+    </div>
+    <button onclick="addElement()">添加元素</button>
+    <button onclick="modElement()">修改元素</button>
+    <button onclick="romoveElement()">删除元素</button>
+    <script>
+        // 创建新元素 
+        function addElement() {
+            // 1. 创建新元素
+            var newElement = document.createElement('p');
+            // 2. 设置新元素内容
+            newElement.textContent = '无论走到哪里，故乡巴拉巴拉';
+            // 3. 添加新元素到DOM中 
+            var container = document.getElementById('container');
+            container.appendChild(newElement);
+        }
+        // 修改元素
+        function modElement() {
+            // 1. 获取id为t1的元素  
+            var txt1 = document.getElementById('t1');
+            // 2. 修改元素内容  
+            txt1.textContent = '故乡啊，故乡，那是生我养我的地方。';
+            // 3. 修改元素字体为红色
+            txt1.style.color = "red";
+            // 4. 添加元素的title属性  
+            txt1.setAttribute("title", "js修改后的文本");
+        }
+        // 删除元素  
+        function romoveElement() {
+            // 1. 获取所有<button>元素  
+            var buttons = document.getElementsByTagName('button');
+            // 假设要删除最后一个<button>元素  
+            if (buttons.length > 0) {
+                // 2. 查找最后一个<button>元素
+                var lastbutton = buttons[buttons.length - 1];
+                // 3. 删除元素  
+                lastbutton.parentNode.removeChild(lastbutton);
+            }
+        }
+    </script>
+</body>
+
+</html>

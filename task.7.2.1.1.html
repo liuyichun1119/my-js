@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>transform网页</title>
+    <style>
+        .box{ 
+            width: 50px;
+            height: 50px;
+            margin: 0;
+            padding :100px;
+            transform-style: preserve-3d;
+            transform: rotateX(-30deg) rotateY(20deg);
+          
+        }
+        .box img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        div{
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            font-size: 20px;
+            text-align: center; 
+        }
+        .one{
+            background-color: rgb(231, 66, 21, 0.5);
+            transform: translateX(-125px) rotateY(90deg);
+        }
+       .two{
+            background-color: rgba(75, 17, 183, 0.5);
+            transform: translateX(125px) rotateY(90deg);
+        }
+        .three{
+            background-color: rgba(28, 187, 89, 0.5);
+            transform: translateZ(125px) ;
+        }
+        .four{
+            background-color: rgba(234, 234, 19, 0.5);
+            transform: translateZ(-125px) ;
+        }
+        .five{
+            background-color: rgb(217, 117, 159,0.5);
+            transform:translateY(-125px) rotateX(90deg);
+            
+        }
+        .six{
+            background-color: rgb(23, 219, 219,0.5);
+            transform:translateY(125px) rotateX(90deg);
+            
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+   <div class="one">left左面</div>
+   <div class="two">right右面</div>
+   <div class="three">front前面</div>
+   <div class="four">back后面</div>
+   <div class="five">top上面</div>
+   <div class="six">bottom下面</div>
+    </div>
+   <div class="box">
+   <div class="one"><img src="l:\web前端素材\实训任务7-03-2相关素材\【范例7-2】相关素材\1.jpg" alt=""></div>
+   <div class="two"><img src="l:\web前端素材\实训任务7-03-2相关素材\【范例7-2】相关素材\2.jpg" alt="right右面"></div>
+   <div class="three"><img src="l:\web前端素材\实训任务7-03-2相关素材\【范例7-2】相关素材\3.jpg" alt="front前面"></div>
+   <div class="four"><img src="l:\web前端素材\实训任务7-03-2相关素材\【范例7-2】相关素材\1.jpg" alt="back后面"></div>
+   <div class="five"><img src="l:\web前端素材\实训任务7-03-2相关素材\【范例7-2】相关素材\2.jpg" alt="top上面"></div>
+   <div class="six"><img src="l:\web前端素材\实训任务7-03-2相关素材\【范例7-2】相关素材\3.jpg" alt="bottom下面"></div>
+    </div>
+</body>
+
+</html>

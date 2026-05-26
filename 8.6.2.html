@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三元运算</title>
+</head>
+
+<body>
+    <script>
+        var firstname = "王"
+        var lastname = "小虎"
+        var fullname = firstname + lastname
+        console.log(`我的名字是${fullname}`);
+        let score = 75;
+        var grade = score >= 90 ? "优秀" : 
+                          score >= 75 ? "良好" :
+                          score >= 60 ? "及格" :
+                                        "不及格";
+        console.log(`${fullname}的考试成绩是${score}\n等级：${grade}`);
+    </script>
+</body>
+
+</html>

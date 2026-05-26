@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>猜数字游戏</title>
+</head>
+
+<body>
+    <script>
+      var answer = Math.floor(Math.random() * 100);
+      
+      var number=prompt(`请输入你猜的数字：`);
+       do{
+          if(number<answer){
+            alert("太小了，再试试");
+          }else if(number>answer){
+            alert("太大了，再试试");
+          }
+          number=prompt(`请输入你猜的数字：`);
+          }while(number=answer);
+          alert("恭喜你，猜对了！");
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第一个JavaScript程序</title>
+</head>
+
+<body>
+    <script>
+        // 单行注释：定义一个普通的文本变量
+        let textVar = '你好，我是JavaScript粉丝！';
+        // 输出普通文本变量到控制台
+        console.log('文本变量：' + textVar);
+
+        /*
+         * 多行注释：
+         * 这里定义了一个常量变量，使用const关键字声明
+         * 常量一旦声明就不能被重新赋值
+         */
+        const constVar = '这是一个常量';
+        console.log('常量变量：' + constVar);
+
+        // 单行注释：定义一个包含转义字符的字符串变量
+        let escapedTextVar = '第一行文本\
+第二行文本回到行首\t缩进文本\\反斜杠\'单引号\"双引号';
+        console.log('包含转义字符的文本：' + escapedTextVar);
+    </script>
+</body>
+
+</html>

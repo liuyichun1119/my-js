@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三元运算</title>
+</head>
+
+<body>
+    <script>
+    function simplePermissionCheck() {
+    // 定义权限
+    let read = 1;
+    let write = 2;
+    let deleted = 4;
+    let update = 8;
+    
+    // 1. 给 user1 分配 "读 + 写" 权限
+    let user1Perm = read | write;  // 1 | 2 = 3
+    
+    // 2. 给 user2 分配 "删 + 改" 权限
+    let user2Perm = deleted | update;  // 4 | 8 = 12
+    
+    // 3. 判断 user1 是否有 "写权限"
+    let hasWrite = (user1Perm & write) === write;
+    
+    // 4. 判断 user2 是否有 "读权限"
+    let hasRead = (user2Perm & read) === read;
+    
+    // 5. 给 user1 追加 "删权限"
+    user1Perm = user1Perm | deleted;  // 3 | 4 = 7
+    let hasDeleted = (user1Perm & deleted) === deleted;
+    
+    // 显示结果
+    console.log("user1 权限值: " + user1Perm);
+    console.log("user2 权限值: " + user2Perm);
+    console.log("user1 有写权限吗？" + (hasWrite ? "✅ 有" : "❌ 无"));
+    console.log("user2 有读权限吗？" + (hasRead ? "✅ 有" : "❌ 无"));
+    console.log("user1 有删权限吗？" + (hasDeleted ? "✅ 有" : "❌ 无"));
+}
+
+simplePermissionCheck();
+    </script>
+</body>
+
+</html>

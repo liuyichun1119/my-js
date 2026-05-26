@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户权限校验</title>
+</head>
+<body>
+    <h2>用户登录权限校验</h2>
+    <p>当前用户：editor（编辑）</p>
+    <p>账号状态：已激活 ✓</p>
+    <p>用户角色：编辑</p>
+    
+    <div id="result"></div>
+    
+    <script>
+        // 1. 定义用户信息
+        const user = {
+            username: "admin",
+            isActive: true,
+            role: "admin"  // admin, super_admin, editor, viewer
+        };
+        
+        // 2. 获取页面元素
+        const resultDiv = document.getElementById("result");
+        
+        // 3. 执行权限校验
+        if (!user.isActive) {
+            alert("❌ 请先激活账号");
+            resultDiv.innerHTML = "<p style='color:red;'>❌ 请先激活账号</p>";
+        } 
+        else if (user.role === "admin" || user.role === "super_admin") {
+            alert("✅ 校验通过！欢迎进入系统管理页面！");
+            resultDiv.innerHTML = "<p style='color:green;'>✅ 允许进入系统管理页面</p>" +
+                                "<p>用户名：" + user.username + "</p>" +
+                                "<p>角色：" + user.role + "</p>";
+        } 
+        else {
+            alert("❌ 权限不足，无法进入管理页面");
+            resultDiv.innerHTML = "<p style='color:orange;'>❌ 权限不足，无法进入管理页面</p>" +
+                                "<p>您的角色是：" + user.role + "，需要管理员权限</p>";
+        }
+        
+        // 4. 在控制台输出更多测试
+        console.log("=== 权限校验逻辑 ===");
+        console.log("当前用户: " + user.username);
+        console.log("账号激活: " + (user.isActive ? "是" : "否"));
+        console.log("用户角色: " + user.role);
+        console.log("允许进入: " + (user.isActive && (user.role === "admin" || user.role === "super_admin") ? "是" : "否"));
+    </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>九九乘法表</title>
+    
+</head>
+
+<body>
+    
+        <div class="box">
+            <h2>九九乘法表将显示在这里</h2>
+            <div id="tablecontainer"></div>
+        </div>
+    
+   <script>
+function tablecontainer(){
+    var container = document.getElementById('tablecontainer');
+    var html = '';
+    var num=1;
+  while(num<=9){
+    var str = 1; 
+   while(str<=num){
+    html+=`${num} * ${num} = ${num*str}&nbsp;&nbsp;`;
+    str++;   
+    }
+    html+='<br><br>';
+    num++;
+  }
+ container.innerHTML = html;
+}
+tablecontainer();
+   </script>
+</body>
+
+</html>
